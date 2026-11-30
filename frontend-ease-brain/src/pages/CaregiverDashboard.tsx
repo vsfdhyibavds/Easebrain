@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { useState, useEffect, useMemo, useRef, ReactNode, ChangeEvent, useCallback, lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";

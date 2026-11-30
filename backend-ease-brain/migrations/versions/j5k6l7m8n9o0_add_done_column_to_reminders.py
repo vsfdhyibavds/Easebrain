@@ -26,7 +26,7 @@ def upgrade() -> None:
     if "done" not in columns:
         op.add_column(
             "reminders",
-            sa.Column("done", sa.Boolean(), nullable=True, server_default=sa.text("0")),
+            sa.Column("done", sa.Boolean(), nullable=True, server_default=sa.false()),
         )
 
 

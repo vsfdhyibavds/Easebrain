@@ -67,7 +67,7 @@ describe('AdminDependents Component', () => {
     it('renders sample dependents', () => {
       renderAdminDependents();
       expect(screen.getByText('John Doe')).toBeInTheDocument();
-      expect(screen.getByText('Mary Johnson')).toBeInTheDocument();
+      expect(screen.getByText('Mary Williams')).toBeInTheDocument();
     });
 
     it('renders statistics section', () => {
@@ -116,7 +116,7 @@ describe('AdminDependents Component', () => {
       fireEvent.change(searchInput, { target: { value: '' } });
 
       expect(screen.getByText('John Doe')).toBeInTheDocument();
-      expect(screen.getByText('Mary Johnson')).toBeInTheDocument();
+      expect(screen.getByText('Mary Williams')).toBeInTheDocument();
     });
   });
 
@@ -129,7 +129,7 @@ describe('AdminDependents Component', () => {
     it('search input has descriptive label', () => {
       renderAdminDependents();
       const searchInput = screen.getByPlaceholderText(/search by name or caregiver/i);
-      expect(searchInput).toHaveAttribute('aria-label', /search dependents/i);
+      expect(searchInput.getAttribute('aria-label')).toMatch(/search dependents/i);
     });
 
     it('add button has descriptive aria-label', () => {
@@ -141,7 +141,7 @@ describe('AdminDependents Component', () => {
     it('table has proper ARIA labels', () => {
       renderAdminDependents();
       const table = screen.getByRole('table');
-      expect(table).toHaveAttribute('aria-label', /dependents table/i);
+      expect(table.getAttribute('aria-label')).toMatch(/dependents table/i);
     });
 
     it('action buttons have context-specific labels', () => {

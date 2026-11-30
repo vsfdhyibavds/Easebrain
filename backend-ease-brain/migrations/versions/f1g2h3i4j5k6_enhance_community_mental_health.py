@@ -72,7 +72,7 @@ def upgrade():
                         "is_peer_support",
                         sa.Boolean(),
                         nullable=False,
-                        server_default=sa.text("1"),
+                        server_default=sa.true(),
                     ),
                 )
             if not column_exists("communities", "requires_moderation"):
@@ -81,7 +81,7 @@ def upgrade():
                         "requires_moderation",
                         sa.Boolean(),
                         nullable=False,
-                        server_default=sa.text("1"),
+                        server_default=sa.true(),
                     ),
                 )
             if not column_exists("communities", "allows_anonymous_posting"):
@@ -90,7 +90,7 @@ def upgrade():
                         "allows_anonymous_posting",
                         sa.Boolean(),
                         nullable=False,
-                        server_default=sa.text("1"),
+                        server_default=sa.true(),
                     ),
                 )
             if not column_exists("communities", "community_guidelines"):

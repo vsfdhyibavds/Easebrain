@@ -6,7 +6,6 @@ const AdminTasks: FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [_showCreateModal, setShowCreateModal] = useState(false);
   const [_showEditModal, setShowEditModal] = useState(false);
-  const [selectedTaskId, setSelectedTaskId] = useState<number | null>(null);
   const [tasks, setTasks] = useState<Task[]>([
     {
       id: 1,
@@ -61,33 +60,13 @@ const AdminTasks: FC = () => {
   }, []);
 
   const handleEditTask = useCallback((id: number): void => {
-    setSelectedTaskId(id);
     setShowEditModal(true);
     setActionMessage(`Edit Task #${id} modal opened`);
     setTimeout(() => setActionMessage(null), 2000);
   }, []);
 
-  const handleCloseCreateModal = useCallback((): void => {
-    setShowCreateModal(false);
-  }, []);
 
-  const handleCloseEditModal = useCallback((): void => {
-    setShowEditModal(false);
-    setSelectedTaskId(null);
-  }, []);
 
-  const handleSaveTask = useCallback((_task: Task): void => {
-    if (selectedTaskId) {
-      // Update existing task
-      // setTasks(tasks.map((t) => (t.id === selectedTaskId ? _task : t)));
-    } else {
-      // Create new task
-      // setTasks([...tasks, { ..._task, id: Math.max(...tasks.map((t) => t.id), 0) + 1 }]);
-    }
-    setShowEditModal(false);
-    setShowCreateModal(false);
-    setSelectedTaskId(null);
-  }, [selectedTaskId]);
 
   const getPriorityColor = (priority: Task["priority"]): string => {
     switch (priority) {
@@ -115,7 +94,7 @@ const AdminTasks: FC = () => {
   const highPriorityCount = tasks.filter((t) => t.priority === "High").length;
 
   return (
-    <main id="main-content" role="main" className="space-y-6">
+    <main id="main-content" role="main" className="space-y-6 flex flex-col md:flex-col">
       {/* Action Message */}
       {actionMessage && (
         <div className="rounded-lg bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 p-4 text-blue-700 dark:text-blue-400" role="status" aria-live="polite">
@@ -124,13 +103,14 @@ const AdminTasks: FC = () => {
       )}
 
       {/* Header */}
-      <section aria-labelledby="page-title">
+      <div aria-labelledby="page-title">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 id="page-title" className="text-3xl font-bold text-gray-900 dark:text-white">Care Tasks</h1>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">Manage all care tasks and schedules</p>
           </div>
           <button
+            type="button"
             onClick={handleCreateTask}
             aria-label="Create new care task"
             className="flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-white transition hover:bg-teal-700 min-h-[44px]"
@@ -138,7 +118,7 @@ const AdminTasks: FC = () => {
             <FaPlus aria-hidden="true" /> Create Task
           </button>
         </div>
-      </section>
+      </div>
 
       {/* Stats */}
       <section aria-labelledby="stats-title">
@@ -175,7 +155,7 @@ const AdminTasks: FC = () => {
       </div>
 
       {/* Table */}
-      <section aria-labelledby="table-title">
+      <div aria-labelledby="table-title">
         <h2 id="table-title" className="sr-only">Care Tasks List</h2>
         <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow dark:shadow-lg">
           <table className="w-full" aria-label="Care tasks table with title, dependent, assigned to, status, priority, due date and actions">
@@ -200,7 +180,7 @@ const AdminTasks: FC = () => {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
                       {getStatusIcon(task.status)}
-                      <span className="text-sm text-gray-700 dark:text-gray-300">{task.status}</span>
+                      <span aria-label={task.status} className="text-sm text-gray-700 dark:text-gray-300"><span aria-hidden="true">●</span></span>
                     </div>
                   </td>
                   <td className="px-6 py-4">
@@ -212,6 +192,7 @@ const AdminTasks: FC = () => {
                   <td className="px-6 py-4">
                     <div className="flex gap-2" role="group" aria-label={`Actions for ${task.title}`}>
                       <button
+                        type="button"
                         onClick={() => handleEditTask(task.id)}
                         aria-label={`Edit ${task.title}`}
                         className="rounded p-2 hover:bg-blue-100 dark:hover:bg-blue-900 transition min-h-[44px] min-w-[44px]"
@@ -219,8 +200,9 @@ const AdminTasks: FC = () => {
                         <FaEdit className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
                       </button>
                       <button
+                        type="button"
                         onClick={() => handleDelete(task.id)}
-                        aria-label={`Delete ${task.title}`}
+                        aria-label={`Delete task ${task.title}`}
                         className="rounded p-2 hover:bg-red-100 dark:hover:bg-red-900 transition min-h-[44px] min-w-[44px]"
                       >
                         <FaTrash className="text-red-600 dark:text-red-400" aria-hidden="true" />
@@ -239,7 +221,7 @@ const AdminTasks: FC = () => {
           </tbody>
         </table>
       </div>
-      </section>
+      </div>
     </main>
   );
 };

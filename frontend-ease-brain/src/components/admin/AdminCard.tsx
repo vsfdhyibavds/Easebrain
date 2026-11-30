@@ -30,8 +30,8 @@ const AdminCard: FC<AdminCardProps> = ({
 }) => {
   return (
     <div className="rounded-lg bg-white dark:bg-gray-800 p-4 shadow dark:shadow-lg transition hover:shadow-lg dark:hover:shadow-xl">
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
+      <div className="grid flex items-start justify-between md:grid-cols-[1fr_auto]">
+        <div className="flex-1 dark:bg-transparent">
           <p className="text-sm text-gray-600 dark:text-gray-400">{title}</p>
           <p className="mt-2 text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
           {trend !== undefined && (

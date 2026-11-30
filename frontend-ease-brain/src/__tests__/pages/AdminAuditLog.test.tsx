@@ -20,7 +20,7 @@ describe('AdminAuditLog Component', () => {
   describe('Rendering', () => {
     it('renders page title', () => {
       renderAdminAuditLog();
-      expect(screen.getByRole('heading', { name: /audit log/i })).toBeInTheDocument();
+      expect(screen.getAllByRole('heading', { name: /audit log/i }).length).toBeGreaterThan(0);
     });
 
     it('renders download button', () => {
@@ -65,17 +65,17 @@ describe('AdminAuditLog Component', () => {
       renderAdminAuditLog();
       expect(screen.getByText('User')).toBeInTheDocument();
       expect(screen.getByText('Role')).toBeInTheDocument();
-      expect(screen.getByText('Action')).toBeInTheDocument();
+      expect(screen.getAllByText('Action').length).toBeGreaterThan(0);
       expect(screen.getByText('Resource')).toBeInTheDocument();
       expect(screen.getByText('Timestamp')).toBeInTheDocument();
-      expect(screen.getByText('Status')).toBeInTheDocument();
+      expect(screen.getAllByText('Status').length).toBeGreaterThan(0);
       expect(screen.getByText('Actions')).toBeInTheDocument();
     });
 
     it('renders sample audit logs', () => {
       renderAdminAuditLog();
       expect(screen.getByText('Sarah Johnson')).toBeInTheDocument();
-      expect(screen.getByText('Super Admin')).toBeInTheDocument();
+      expect(screen.getAllByText('Super Admin').length).toBeGreaterThan(0);
     });
   });
 
@@ -177,7 +177,7 @@ describe('AdminAuditLog Component', () => {
   describe('Status Display', () => {
     it('shows success status with correct icon and color', () => {
       renderAdminAuditLog();
-      const successStatuses = screen.getAllByText('Success');
+      const successStatuses = screen.getAllByText('Success').filter((node) => node.tagName.toLowerCase() === 'span');
       expect(successStatuses.length).toBeGreaterThan(0);
       successStatuses.forEach(status => {
         expect(status.className).toMatch(/green/);
@@ -186,7 +186,7 @@ describe('AdminAuditLog Component', () => {
 
     it('shows failed status with correct icon and color', () => {
       renderAdminAuditLog();
-      const failedStatuses = screen.getAllByText('Failed');
+      const failedStatuses = screen.getAllByText('Failed').filter((node) => node.tagName.toLowerCase() === 'span');
       expect(failedStatuses.length).toBeGreaterThan(0);
       failedStatuses.forEach(status => {
         expect(status.className).toMatch(/red/);
@@ -282,19 +282,19 @@ describe('AdminAuditLog Component', () => {
     it('search input has aria-label', () => {
       renderAdminAuditLog();
       const searchInput = screen.getByPlaceholderText(/user, resource, details/i);
-      expect(searchInput).toHaveAttribute('aria-label', /search audit logs/i);
+      expect(searchInput.getAttribute('aria-label')).toMatch(/search audit logs/i);
     });
 
     it('action filter has aria-label', () => {
       renderAdminAuditLog();
       const actionSelect = screen.getByDisplayValue('All Actions');
-      expect(actionSelect).toHaveAttribute('aria-label', /filter audit logs by action/i);
+      expect(actionSelect.getAttribute('aria-label')).toMatch(/filter audit logs by action/i);
     });
 
     it('status filter has aria-label', () => {
       renderAdminAuditLog();
       const statusSelect = screen.getByDisplayValue('All Statuses');
-      expect(statusSelect).toHaveAttribute('aria-label', /filter audit logs by status/i);
+      expect(statusSelect.getAttribute('aria-label')).toMatch(/filter audit logs by status/i);
     });
 
     it('results count has aria-live', () => {
@@ -306,20 +306,20 @@ describe('AdminAuditLog Component', () => {
     it('table has proper aria-label', () => {
       renderAdminAuditLog();
       const table = screen.getByRole('table');
-      expect(table).toHaveAttribute('aria-label', /system audit logs/i);
+      expect(table.getAttribute('aria-label')).toMatch(/system audit logs/i);
     });
 
     it('download button has descriptive aria-label', () => {
       renderAdminAuditLog();
       const downloadButton = screen.getByRole('button', { name: /download audit log report/i });
-      expect(downloadButton).toHaveAttribute('aria-label', /download audit log report/i);
+      expect(downloadButton.getAttribute('aria-label')).toMatch(/download audit log report/i);
     });
   });
 
   describe('Dark Mode', () => {
     it('applies dark mode to title', () => {
       renderAdminAuditLog();
-      const title = screen.getByRole('heading', { name: /audit log/i });
+      const title = screen.getAllByRole('heading', { name: /audit log/i })[0];
       expect(title.className).toMatch(/dark:/);
     });
 

@@ -297,7 +297,7 @@ describe('AdminSettings Component', () => {
   describe('Dark Mode Support', () => {
     it('applies dark mode classes to sections', () => {
       renderAdminSettings();
-      const sections = screen.getAllByText(/Dashboard|Notifications|Security/);
+      const sections = screen.getAllByRole('heading', { name: /^(Dashboard|Notifications|Security)$/ });
       sections.forEach(section => {
         const parent = section.closest('div');
         expect(parent?.className).toMatch(/dark:/);

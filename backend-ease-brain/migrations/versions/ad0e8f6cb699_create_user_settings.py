@@ -69,7 +69,7 @@ def upgrade() -> None:
         sa.Column("location", sa.String(), nullable=True),
         sa.Column("date_of_birth", sa.String(), nullable=True),
         sa.Column(
-            "is_active", sa.Boolean(), nullable=False, server_default=sa.text("1")
+            "is_active", sa.Boolean(), nullable=False, server_default=sa.true()
         ),
         sa.Column("organization_id", sa.Integer(), nullable=True),
         sa.ForeignKeyConstraint(["organization_id"], ["organizations.id"]),
@@ -81,7 +81,7 @@ def upgrade() -> None:
         sa.Column("name", sa.String(length=50), unique=True, nullable=False),
         sa.Column("role_type", sa.String(length=20), nullable=False),
         sa.Column(
-            "is_caregiver", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "is_caregiver", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
     )
 
@@ -97,7 +97,7 @@ def upgrade() -> None:
             server_default=sa.func.now(),
         ),
         sa.Column(
-            "is_active", sa.Boolean(), nullable=False, server_default=sa.text("1")
+            "is_active", sa.Boolean(), nullable=False, server_default=sa.true()
         ),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"]),
         sa.ForeignKeyConstraint(["role_id"], ["roles.id"]),
@@ -109,7 +109,7 @@ def upgrade() -> None:
         sa.Column("user_id", sa.Integer(), nullable=False),
         sa.Column("token", sa.String(length=64), nullable=False, unique=True),
         sa.Column(
-            "is_verified", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "is_verified", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
             "created_at",
@@ -149,30 +149,30 @@ def upgrade() -> None:
             "notify_on_warning_signs",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("1"),
+            server_default=sa.true(),
         ),
         sa.Column(
             "notify_on_crisis",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("1"),
+            server_default=sa.true(),
         ),
         sa.Column(
             "notify_on_reminders",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("0"),
+            server_default=sa.false(),
         ),
         sa.Column(
             "notify_on_story_share",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("0"),
+            server_default=sa.false(),
         ),
         sa.Column("phone_number", sa.String(length=20), nullable=True),
         sa.Column("email_address", sa.String(length=255), nullable=True),
         sa.Column(
-            "is_active", sa.Boolean(), nullable=False, server_default=sa.text("1")
+            "is_active", sa.Boolean(), nullable=False, server_default=sa.true()
         ),
         sa.Column("accepted_at", sa.DateTime(), nullable=True),
         sa.Column(
@@ -195,7 +195,7 @@ def upgrade() -> None:
         sa.Column("tags", sa.String(length=500), nullable=True),
         sa.Column("featured_image_url", sa.String(length=500), nullable=True),
         sa.Column(
-            "is_approved", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "is_approved", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column("approved_by", sa.Integer(), nullable=True),
         sa.Column("approved_at", sa.DateTime(), nullable=True),
@@ -204,7 +204,7 @@ def upgrade() -> None:
         sa.Column("likes", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("shares", sa.Integer(), nullable=False, server_default="0"),
         sa.Column(
-            "is_featured", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "is_featured", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
             "created_at",
@@ -263,7 +263,7 @@ def upgrade() -> None:
             "shared_with_caregivers",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("0"),
+            server_default=sa.false(),
         ),
         sa.Column(
             "last_updated",
@@ -286,10 +286,10 @@ def upgrade() -> None:
         sa.Column("safety_plan_id", sa.Integer(), nullable=False),
         sa.Column("caregiver_id", sa.Integer(), nullable=False),
         sa.Column(
-            "can_view", sa.Boolean(), nullable=False, server_default=sa.text("1")
+            "can_view", sa.Boolean(), nullable=False, server_default=sa.true()
         ),
         sa.Column(
-            "can_edit", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "can_edit", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
             "granted_at",
@@ -333,16 +333,16 @@ def upgrade() -> None:
             server_default=sa.func.now(),
         ),
         sa.Column(
-            "user1_archived", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "user1_archived", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
-            "user2_archived", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "user2_archived", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
-            "user1_muted", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "user1_muted", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
-            "user2_muted", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "user2_muted", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
             "user1_last_seen",
@@ -368,7 +368,7 @@ def upgrade() -> None:
         sa.Column("sender_id", sa.Integer(), nullable=False),
         sa.Column("receiver_id", sa.Integer(), nullable=False),
         sa.Column("content", sa.Text(), nullable=False),
-        sa.Column("is_read", sa.Boolean(), nullable=False, server_default=sa.text("0")),
+        sa.Column("is_read", sa.Boolean(), nullable=False, server_default=sa.false()),
         sa.Column(
             "created_at",
             sa.DateTime(),
@@ -383,7 +383,7 @@ def upgrade() -> None:
             server_default="sent",
         ),
         sa.Column(
-            "is_pinned", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "is_pinned", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.ForeignKeyConstraint(["conversation_id"], ["conversations.id"]),
         sa.ForeignKeyConstraint(["sender_id"], ["users.id"]),
@@ -407,21 +407,21 @@ def upgrade() -> None:
             "notification_email",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("1"),
+            server_default=sa.true(),
         ),
         sa.Column(
             "notification_sms",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("0"),
+            server_default=sa.false(),
         ),
         sa.Column(
             "notification_push",
             sa.Boolean(),
             nullable=False,
-            server_default=sa.text("0"),
+            server_default=sa.false(),
         ),
-        sa.Column("done", sa.Boolean(), nullable=False, server_default=sa.text("0")),
+        sa.Column("done", sa.Boolean(), nullable=False, server_default=sa.false()),
         sa.Column(
             "priority", sa.String(length=20), nullable=False, server_default="medium"
         ),
@@ -469,7 +469,7 @@ def upgrade() -> None:
         ),
         sa.Column("expires_at", sa.DateTime(), nullable=False),
         sa.Column(
-            "is_revoked", sa.Boolean(), nullable=False, server_default=sa.text("0")
+            "is_revoked", sa.Boolean(), nullable=False, server_default=sa.false()
         ),
         sa.Column(
             "last_activity",
@@ -552,19 +552,19 @@ def upgrade() -> None:
             "email_notifications",
             sa.Boolean(),
             nullable=True,
-            server_default=sa.text("1"),
+            server_default=sa.true(),
         ),
         sa.Column(
             "sms_notifications",
             sa.Boolean(),
             nullable=True,
-            server_default=sa.text("0"),
+            server_default=sa.false(),
         ),
         sa.Column(
             "push_notifications",
             sa.Boolean(),
             nullable=True,
-            server_default=sa.text("1"),
+            server_default=sa.true(),
         ),
         sa.Column("theme", sa.String(length=20), nullable=True, server_default="light"),
         sa.Column(
@@ -583,7 +583,7 @@ def upgrade() -> None:
             "two_factor_enabled",
             sa.Boolean(),
             nullable=True,
-            server_default=sa.text("1"),
+            server_default=sa.true(),
         ),
         sa.Column(
             "time_format",

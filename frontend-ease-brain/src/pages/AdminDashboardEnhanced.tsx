@@ -128,7 +128,7 @@ const AdminDashboard: FC = () => {
       type: "alert",
       title: "System Alert",
       description: "High message volume detected",
-      timestamp: "2 hours ago",
+      timestamp: "2 hrs ago",
       severity: "warning",
     },
     {
@@ -206,7 +206,7 @@ const AdminDashboard: FC = () => {
 
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
+        <div className="flex flex-col md:flex-row md:items-center">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
           <p className="mt-2 text-gray-600 dark:text-gray-400">Welcome back! Here's what's happening in your system today.</p>
         </div>
@@ -264,10 +264,10 @@ const AdminDashboard: FC = () => {
       {/* Two Column Layout */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Recent Activity - Takes 2 columns */}
-        <section aria-labelledby="activity-title">
+        <div aria-labelledby="activity-title">
           <div className="rounded-lg bg-white dark:bg-gray-800 p-6 shadow dark:shadow-lg">
             <h2 id="activity-title" className="mb-4 text-xl font-bold text-gray-900 dark:text-white">Recent Activity</h2>
-            <div className="space-y-3" aria-live="polite" aria-label="Recent system activity events">
+            <div role="group" className="space-y-3" aria-live="polite" aria-label="Recent system activity events">
               {recentEvents.map((event) => (
                 <div key={event.id} className={`rounded p-4 ${getSeverityColor(event.severity)}`}>
                   <div className="flex gap-3">
@@ -289,12 +289,12 @@ const AdminDashboard: FC = () => {
               View All Activity
             </button>
           </div>
-        </section>
+        </div>
 
         {/* System Health & Quick Actions */}
         <div className="space-y-4">
           {/* System Health */}
-          <section aria-labelledby="health-title">
+          <div aria-labelledby="health-title">
             <div className="rounded-lg bg-white dark:bg-gray-800 p-6 shadow dark:shadow-lg">
               <h2 id="health-title" className="mb-4 text-xl font-bold text-gray-900 dark:text-white">System Health</h2>
               <div className="space-y-3">
@@ -326,16 +326,17 @@ const AdminDashboard: FC = () => {
                 </div>
               </div>
             </div>
-          </section>
+          </div>
 
           {/* Quick Actions */}
-          <section aria-labelledby="actions-title">
+          <div aria-labelledby="actions-title">
             <div className="rounded-lg bg-white dark:bg-gray-800 p-6 shadow dark:shadow-lg">
               <h2 id="actions-title" className="mb-4 text-xl font-bold text-gray-900 dark:text-white">Quick Actions</h2>
               <div className="space-y-2" role="group" aria-label="Quick action buttons">
                 <button
+                  type="button"
                   onClick={handleNavigateToAddDependent}
-                  aria-label="Navigate to add new dependent"
+                  aria-label="Add Dependent"
                   className="w-full rounded bg-teal-50 dark:bg-teal-950 py-2 text-left pl-4 text-teal-700 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900 transition min-h-[44px]"
                 >
                   + Add Dependent
@@ -363,12 +364,12 @@ const AdminDashboard: FC = () => {
                 </button>
               </div>
             </div>
-          </section>
+          </div>
         </div>
       </div>
 
       {/* Bottom Analytics Section */}
-      <section aria-labelledby="analytics-title">
+      <div aria-labelledby="analytics-title">
         <h2 id="analytics-title" className="sr-only">Analytics and Compliance</h2>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Top Statistics */}
@@ -428,7 +429,7 @@ const AdminDashboard: FC = () => {
           </div>
         </div>
         </div>
-      </section>
+      </div>
 
       {/* Analytics Charts */}
       <Suspense

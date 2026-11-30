@@ -2,8 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import {
   BarChart,
   Bar,
-  LineChart,
-  Line,
   PieChart,
   Pie,
   Cell,
@@ -11,12 +9,10 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
 } from 'recharts';
-import { AlertCircle, Download, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
+import { AlertCircle, Download, RefreshCw } from 'lucide-react';
 import { AdminCard } from './AdminCard';
-import { AdminTable } from './AdminTable';
 
 interface NotificationStats {
   timestamp: string;

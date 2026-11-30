@@ -1,8 +1,8 @@
 /**
  * Mock Data for Caregiver Dashboard - Dependent & Chat Testing
  * 
- * This file provides sample data structures for testing the ChatSpace.jsx
- * and CaregiverChatModal.jsx components.
+ * This file provides sample data structures for testing the ChatSpace.tsx
+ * and CaregiverChatModal.tsx components.
  */
 
 // ============================================

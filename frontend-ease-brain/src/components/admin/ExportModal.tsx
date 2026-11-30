@@ -65,17 +65,6 @@ const ExportModal: FC<ExportModalProps> = ({ isOpen, onClose }) => {
     }
   };
 
-  const convertToCSV = (data: any) => {
-    // Simple CSV conversion
-    let csv = "System Export Report\n";
-    csv += `Export Date: ${new Date().toLocaleString()}\n\n`;
-    csv += "Summary\n";
-    csv += `Total Dependents: ${data.dependents.length}\n`;
-    csv += `Total Tasks: ${data.tasks.length}\n`;
-    csv += `Total Users: ${data.users.length}\n`;
-    return csv;
-  };
-
   if (!isOpen) return null;
 
   return (

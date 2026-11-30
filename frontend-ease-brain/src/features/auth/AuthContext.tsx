@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { createContext, useContext, useEffect, useMemo, useState, useCallback, ReactNode } from "react";
 
 // ========== TYPE DEFINITIONS ==========

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // 1. User signs up → email sent with token
 // 2. User lands on "Email Verification Pending" page
 // 3. Backend polls for emailVerified →

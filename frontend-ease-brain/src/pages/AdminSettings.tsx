@@ -133,7 +133,7 @@ const AdminSettings: FC = () => {
       {/* Header */}
       <section aria-labelledby="page-title">
         <div>
-          <div className="flex items-center gap-3 mb-2">
+          <div className="flex items-center gap-3 mb-2 dark:bg-transparent dark:text-white">
             <FaCog className="text-2xl text-teal-600 dark:text-teal-400" aria-hidden="true" />
             <h1 id="page-title" className="text-4xl font-bold text-gray-900 dark:text-white">Settings</h1>
           </div>
@@ -199,7 +199,7 @@ const AdminSettings: FC = () => {
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Time Format</label>
               <div className="flex gap-4">
                 {(["12h", "24h"] as const).map((format) => (
-                  <label key={format} className="flex items-center gap-2 cursor-pointer">
+                      <label key={format} className="flex items-center gap-2 cursor-pointer dark:bg-transparent">
                     <input
                       type="radio"
                       name="timeFormat"

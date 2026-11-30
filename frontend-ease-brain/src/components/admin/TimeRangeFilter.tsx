@@ -32,8 +32,9 @@ const TimeRangeFilter: FC<TimeRangeFilterProps> = ({ onRangeChange, defaultRange
       <FaCalendar className="text-teal-600 text-sm" />
       <div className="relative">
         <button
+          type="button"
           onClick={() => setShowDropdown(!showDropdown)}
-          className="flex items-center gap-2 rounded-lg border border-teal-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-teal-50 transition"
+          className="flex min-h-[44px] items-center gap-2 rounded-lg border border-teal-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-teal-50 transition"
         >
           {activeLabel}
           <FaChevronDown size={12} />
@@ -45,8 +46,9 @@ const TimeRangeFilter: FC<TimeRangeFilterProps> = ({ onRangeChange, defaultRange
               {ranges.map((range) => (
                 <button
                   key={range.value}
+                  type="button"
                   onClick={() => handleRangeChange(range.value)}
-                  className={`w-full rounded px-3 py-2 text-left transition ${
+                  className={`w-full min-h-[44px] rounded px-3 py-2 text-left transition ${
                     activeRange === range.value
                       ? "bg-teal-100 text-teal-900"
                       : "text-gray-700 hover:bg-gray-100"

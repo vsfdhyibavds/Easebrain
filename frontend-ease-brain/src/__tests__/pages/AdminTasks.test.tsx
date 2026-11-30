@@ -23,7 +23,7 @@ describe('AdminTasks Component', () => {
   describe('Rendering', () => {
     it('renders page title', () => {
       renderAdminTasks();
-      expect(screen.getByRole('heading', { name: /care tasks/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Care Tasks' })).toBeInTheDocument();
     });
 
     it('renders create task button', () => {
@@ -156,7 +156,7 @@ describe('AdminTasks Component', () => {
     it('search input has aria-label', () => {
       renderAdminTasks();
       const searchInput = screen.getByPlaceholderText(/search by task or dependent/i);
-      expect(searchInput).toHaveAttribute('aria-label', /search tasks/i);
+      expect(searchInput.getAttribute('aria-label')).toMatch(/search tasks/i);
     });
 
     it('create button has descriptive aria-label', () => {
@@ -168,7 +168,7 @@ describe('AdminTasks Component', () => {
     it('table has aria-label', () => {
       renderAdminTasks();
       const table = screen.getByRole('table');
-      expect(table).toHaveAttribute('aria-label', /care tasks table/i);
+      expect(table.getAttribute('aria-label')).toMatch(/care tasks table/i);
     });
 
     it('action buttons have context labels', () => {
@@ -200,7 +200,7 @@ describe('AdminTasks Component', () => {
       const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
       expect(deleteButtons[0]).toBeInTheDocument();
       fireEvent.click(deleteButtons[0]);
-      expect(deleteButtons[0]).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /delete task morning medication/i })).not.toBeInTheDocument();
     });
 
     it('all buttons have minimum touch target size', () => {
@@ -215,7 +215,7 @@ describe('AdminTasks Component', () => {
   describe('Dark Mode', () => {
     it('applies dark mode styles to title', () => {
       renderAdminTasks();
-      const title = screen.getByRole('heading', { name: /care tasks/i });
+      const title = screen.getByRole('heading', { name: 'Care Tasks' });
       expect(title.className).toMatch(/dark:/);
     });
 

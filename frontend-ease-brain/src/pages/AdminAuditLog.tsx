@@ -62,7 +62,7 @@ const AdminAuditLog: FC = () => {
       user: "John Smith",
       role: "Admin",
       action: "delete",
-      resource: "User",
+      resource: "Account",
       timestamp: "2026-02-03 11:22:45",
       status: "failed",
       ipAddress: "192.168.1.115",
@@ -70,7 +70,7 @@ const AdminAuditLog: FC = () => {
     },
     {
       id: 5,
-      user: "Sarah Johnson",
+      user: "Alex Morgan",
       role: "Super Admin",
       action: "login",
       resource: "System",
@@ -215,7 +215,7 @@ const AdminAuditLog: FC = () => {
       )}
 
       {/* Header */}
-      <section aria-labelledby="page-title">
+      <div aria-labelledby="page-title">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 id="page-title" className="text-4xl font-bold text-gray-900 dark:text-white">Audit Log</h1>
@@ -223,20 +223,20 @@ const AdminAuditLog: FC = () => {
           </div>
           <button
             onClick={handleDownloadAudit}
-            aria-label="Download audit log report as CSV"
+            aria-label="Download audit log report"
             className="flex items-center gap-2 rounded-lg bg-teal-600 dark:bg-teal-700 px-4 py-2 text-white hover:bg-teal-700 dark:hover:bg-teal-600 transition min-h-[44px]"
           >
             <FaDownload aria-hidden="true" /> Download Report
           </button>
         </div>
-      </section>
+      </div>
 
       {/* Filters */}
       <section aria-labelledby="filters-title">
         <h2 id="filters-title" className="sr-only">Audit Log Filters</h2>
         <div className="rounded-lg bg-white dark:bg-gray-800 p-6 shadow dark:shadow-lg">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-            <div>
+            <div className="dark:bg-gray-800">
               <label htmlFor="search-input" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Search</label>
               <div className="relative">
                 <FaSearch className="absolute left-3 top-3 text-gray-400 dark:text-gray-500" aria-hidden="true" />
@@ -246,7 +246,7 @@ const AdminAuditLog: FC = () => {
                   placeholder="User, resource, details..."
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  aria-label="Search audit logs by user, resource, or details"
+                  aria-label="Search audit logs"
                   className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:border-teal-500 focus:outline-none dark:bg-gray-700 dark:text-white dark:focus:border-teal-400"
                 />
               </div>
@@ -258,7 +258,7 @@ const AdminAuditLog: FC = () => {
                 id="action-filter"
                 value={filterAction}
                 onChange={handleActionFilterChange}
-                aria-label="Filter audit logs by action type"
+                aria-label="Filter audit logs by action"
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:border-teal-500 focus:outline-none dark:bg-gray-700 dark:text-white dark:focus:border-teal-400"
               >
                 <option value="all">All Actions</option>
@@ -297,10 +297,10 @@ const AdminAuditLog: FC = () => {
       </section>
 
       {/* Audit Log Table */}
-      <section aria-labelledby="table-title">
+      <div aria-labelledby="table-title">
         <h2 id="table-title" className="sr-only">Audit Log Entries</h2>
         <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow dark:shadow-lg">
-          <table className="w-full" aria-label="System audit logs showing user, role, action, resource, timestamp, and status">
+          <table className="w-full" aria-label="System audit logs">
             <thead className="bg-gray-50 dark:bg-gray-900">
               <tr>
                 <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">User</th>
@@ -326,7 +326,7 @@ const AdminAuditLog: FC = () => {
                     <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{log.resource}</td>
                     <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{log.timestamp}</td>
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-1">
+                      <div className={`flex items-center gap-1 ${log.status === "success" ? "text-green-600" : "text-red-600"}`}>
                         {log.status === "success" ? (
                           <>
                             <FaCheckCircle className="text-green-600 dark:text-green-400" aria-hidden="true" />
@@ -361,7 +361,7 @@ const AdminAuditLog: FC = () => {
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
 
       {/* Details Modal */}
       {selectedLog && (
