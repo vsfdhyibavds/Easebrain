@@ -66,6 +66,7 @@ API: `http://localhost:5500`
 - **[Backend README](./backend-ease-brain/README.md)** - Flask API, security, performance, danger detection
 - **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Complete Render deployment guide
 - **[RENDER_CHECKLIST.md](./RENDER_CHECKLIST.md)** - Pre-deployment checklist and troubleshooting
+- **[STAGING_READINESS.md](./STAGING_READINESS.md)** - Staging release gate, smoke tests, security checks, and rollback sign-off
 - **[Roles Troubleshooting](./README.md#-roles-troubleshooting)** - Failed to load roles solutions
 - **[Domain Configuration](./README.md#-domain-configuration)** - Domain setup and environment variables
 - **[API Documentation](http://localhost:5500/api/docs)** - Interactive Swagger UI

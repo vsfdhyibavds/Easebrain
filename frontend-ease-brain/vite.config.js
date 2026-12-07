@@ -40,13 +40,13 @@ export default defineConfig(({ mode }) => {
       proxy: {
         // Proxy all /api requests to the backend
         "/api": {
-          target: "http://localhost:5500",
+          target: apiTarget || "http://localhost:5500",
           changeOrigin: true,
           secure: false,
         },
         // Proxy all /community requests to the backend
         "^/community": {
-          target: "http://localhost:5500",
+          target: apiTarget || "http://localhost:5500",
           changeOrigin: true,
           rewrite: (path) => path,
         },
