@@ -4,13 +4,22 @@ services:
   - type: web
     name: easebrain-backend
     env: python
-    rootDir: backend-ease-brain
     region: oregon
     plan: free
 
-    buildCommand: cd backend-ease-brain && poetry install --no-root
+    # Render runs this command from the repository root so the frontend and
+    # backend sibling directories are both available during the build.
+    buildCommand: >-
+      npm ci --legacy-peer-deps &&
+      npm run build --workspace frontend-ease-brain &&
+      rm -rf backend-ease-brain/public/* &&
+      cp -R frontend-ease-brain/dist/. backend-ease-brain/public/ &&
+      python -m pip install --upgrade pip &&
+      python -m pip install -r requirements.txt
 
-    startCommand: cd backend-ease-brain && python -m gunicorn -c gunicorn_config.py app:app
+    # startup.sh waits for PostgreSQL, applies migrations/seeds, then execs
+    # Gunicorn so the web process only starts after the schema is ready.
+    startCommand: cd backend-ease-brain && bash startup.sh
 
     healthCheckPath: /api/health
     healthCheckTimeout: 30
