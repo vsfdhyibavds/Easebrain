@@ -150,6 +150,7 @@ jobs:
         run: >-
           python -m pytest -q
           test_danger_detector.py test_llm_integration.py test_email_diagnosis.py
+          test_deletion_requests.py
           -k "not singleton_pattern"
           --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml
 

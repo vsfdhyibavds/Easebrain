@@ -14,3 +14,4 @@ from .story import Story, StoryComment  # noqa: F401
 from .caregiver_connection import CaregiverConnection, WarningSignNotification  # noqa: F401
 from .safety_plan import SafetyPlan, SafetyPlanAccess, SafetyPlanUpdate  # noqa: F401
 from .conversation import Conversation  # noqa: F401
+from .deletion_request import DeletionRequest, DeletionHold  # noqa: F401

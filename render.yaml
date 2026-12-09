@@ -55,6 +55,8 @@ services:
         value: "true"
       - key: ALLOW_DB_CREATE_ALL_FALLBACK
         value: "false"
+      - key: DELETION_RETENTION_DAYS
+        value: "30"
       - key: FRONTEND_URL
         value: https://easebrain.onrender.com
       - key: VERIFY_BASE_URL

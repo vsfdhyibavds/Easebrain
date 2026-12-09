@@ -66,6 +66,12 @@ from resources.notification_monitoring_resource import (
     NotificationLogsResource,
     NotificationDownloadResource,
 )
+from resources.deletion_resource import (
+    DeletionRequestResource,
+    DeletionReviewResource,
+    DeletionHoldResource,
+    DeletionHoldReleaseResource,
+)
 
 from resources.organization_login_resource import (
     OrganizationRegisterResource,
@@ -406,6 +412,23 @@ api.add_resource(AdminUsersResource, "/admin/users")
 api.add_resource(AdminSettingsResource, "/admin/settings")
 api.add_resource(AdminDataExportResource, "/admin/export")
 api.add_resource(UserDataExportResource, "/admin/export/user/<int:user_id>")
+
+# Retention-governed deletion workflow. Direct account deactivation remains
+# separate until the fine-grained RBAC migration replaces broad admin checks.
+api.add_resource(
+    DeletionRequestResource,
+    "/deletion-requests",
+    "/deletion-requests/<int:request_id>",
+)
+api.add_resource(
+    DeletionReviewResource,
+    "/deletion-requests/<int:request_id>/<string:action>",
+)
+api.add_resource(DeletionHoldResource, "/admin/deletion-holds")
+api.add_resource(
+    DeletionHoldReleaseResource,
+    "/admin/deletion-holds/<int:hold_id>/release",
+)
 
 # Notification monitoring resources
 api.add_resource(NotificationStatsResource, "/admin/notifications/stats")
