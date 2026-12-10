@@ -138,11 +138,23 @@ app.config["PERMANENT_SESSION_LIFETIME"] = 86400  # 24 hours
 cors_origins = []
 
 if os.environ.get("FLASK_ENV") == "production":
-    # Production: only allow production domain
+    # Production: allow configured domains
     cors_origins = [
         "https://www.easebrain.live",
-        os.environ.get("FRONTEND_URL", "https://www.easebrain.live"),
+        "https://easebrain-frontend.onrender.com",
+        "https://easebrain.onrender.com",
     ]
+    # Add FRONTEND_URL if set
+    frontend_url = os.environ.get("FRONTEND_URL", "")
+    if frontend_url and frontend_url not in cors_origins:
+        cors_origins.append(frontend_url)
+    # Add VERIFY_BASE_URL origin if different
+    verify_url = os.environ.get("VERIFY_BASE_URL", "")
+    if verify_url:
+        from urllib.parse import urlparse
+        verify_origin = f"{urlparse(verify_url).scheme}://{urlparse(verify_url).netloc}"
+        if verify_origin not in cors_origins:
+            cors_origins.append(verify_origin)
 else:
     # Development: allow localhost
     cors_origins = [
@@ -154,10 +166,8 @@ else:
         "http://127.0.0.1:5500",
     ]
 
-# Add frontend URL if set and not already present
-frontend_url = os.environ.get("FRONTEND_URL", "")
-if frontend_url and frontend_url not in cors_origins:
-    cors_origins.append(frontend_url)
+# Deduplicate
+cors_origins = list(dict.fromkeys(cors_origins))
 
 CORS(
     app,
@@ -211,6 +221,15 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = (
     os.environ.get("SQLALCHEMY_TRACK_MODIFICATIONS", "False") == "True"
 )
+
+# SQLAlchemy connection pooling for production performance
+if os.environ.get("FLASK_ENV") == "production":
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "pool_size": 10,
+        "max_overflow": 20,
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
 
 # ⚠️ CRITICAL: JWT_SECRET_KEY MUST be explicitly set - no fallback
 jwt_secret = os.environ.get("JWT_SECRET_KEY")
@@ -283,6 +302,10 @@ init_token_blacklist(app)
 
 # Initialize security headers (CSP, HSTS, X-Frame-Options, etc.)
 init_security_headers(app)
+
+# Initialize response compression
+from flask_compress import Compress
+Compress(app)
 
 # Initialize notification alert system (monitors failures and sends alerts)
 try:

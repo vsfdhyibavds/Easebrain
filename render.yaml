@@ -1,44 +1,24 @@
 services:
-  # Unified Flask Backend + React Frontend
-  # Flask serves the built React SPA from backend-ease-brain/public/
+  # Backend API Service
   - type: web
     name: easebrain-backend
     env: python
     region: oregon
     plan: free
-
-    # Render runs this command from the repository root so the frontend and
-    # backend sibling directories are both available during the build.
-    buildCommand: >-
-      npm ci --legacy-peer-deps &&
-      npm run build --workspace frontend-ease-brain &&
-      rm -rf backend-ease-brain/public/* &&
-      cp -R frontend-ease-brain/dist/. backend-ease-brain/public/ &&
-      python -m pip install --upgrade pip &&
-      python -m pip install -r requirements.txt
-
-    # startup.sh waits for PostgreSQL, applies migrations/seeds, then execs
-    # Gunicorn so the web process only starts after the schema is ready.
-    startCommand: cd backend-ease-brain && bash startup.sh
-
+    rootDir: backend-ease-brain
+    buildCommand: poetry install --no-root
+    startCommand: python -m gunicorn -c gunicorn_config.py app:app
     healthCheckPath: /api/health
     healthCheckTimeout: 30
-
     envVars:
       - key: PYTHON_VERSION
         value: "3.12"
-      - key: NODE_VERSION
-        value: "22.12.0"
       - key: FLASK_APP
         value: app.py
       - key: FLASK_ENV
         value: production
-      - key: NODE_ENV
-        value: production
       - key: PYTHONUNBUFFERED
         value: 1
-      - key: BASH_ENV
-        value: /opt/render/project/src/.render-bashrc
       - key: DATABASE_URL
         fromDatabase:
           name: easebrain-db
@@ -58,11 +38,26 @@ services:
       - key: DELETION_RETENTION_DAYS
         value: "30"
       - key: FRONTEND_URL
-        value: https://easebrain.onrender.com
+        value: https://easebrain-frontend.onrender.com
       - key: VERIFY_BASE_URL
-        value: https://easebrain.onrender.com/verify
+        value: https://easebrain-frontend.onrender.com/verify
       - key: WEB_CONCURRENCY
         value: "4"
+
+  # Frontend Static Site
+  - type: web
+    name: easebrain-frontend
+    env: static
+    region: oregon
+    plan: free
+    rootDir: frontend-ease-brain
+    buildCommand: npm install --production=false && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: NODE_ENV
+        value: production
 
 databases:
   - name: easebrain-db

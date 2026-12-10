@@ -30,6 +30,38 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: path.resolve(__dirname, "dist"),
       emptyOutDir: true,
+      // Optimize chunk splitting for better caching
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+            'vendor-redux': ['@reduxjs/toolkit', 'react-redux', 'redux-persist'],
+            'vendor-ui': ['@radix-ui/react-checkbox', '@radix-ui/react-label', '@radix-ui/react-radio-group', '@radix-ui/react-select', '@radix-ui/react-slot', '@radix-ui/react-switch', '@radix-ui/react-tooltip'],
+            'vendor-charts': ['recharts', '@nivo/core'],
+            'vendor-utils': ['axios', 'clsx', 'tailwind-merge', 'zod', 'moment-timezone'],
+            'vendor-pdf': ['jspdf'],
+            'vendor-dnd': ['react-dnd', 'react-dnd-html5-backend'],
+            'vendor-calendar': ['react-big-calendar'],
+          },
+          chunkFileNames: 'assets/js/[name]-[hash].js',
+          entryFileNames: 'assets/js/[name]-[hash].js',
+          assetFileNames: (assetInfo) => {
+            const info = assetInfo.name.split('.');
+            const ext = info[info.length - 1];
+            if (/\.(png|jpe?g|gif|svg|webp|ico)$/.test(assetInfo.name)) {
+              return `assets/images/[name]-[hash].${ext}`;
+            }
+            if (/\.(woff2?|ttf|eot)$/.test(assetInfo.name)) {
+              return `assets/fonts/[name]-[hash].${ext}`;
+            }
+            return `assets/[ext]/[name]-[hash].${ext}`;
+          },
+        },
+      },
+      // Enable minification
+      minify: 'esbuild',
+      cssCodeSplit: true,
+      sourcemap: false,
     },
     server: {
       hmr: {
